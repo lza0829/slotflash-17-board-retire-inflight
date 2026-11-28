@@ -10,6 +10,7 @@ def seed_if_empty() -> None:
     if n:
         conn.close()
         return
+    conn.execute("BEGIN IMMEDIATE")
     ts = now_iso()
     conn.execute(
         "INSERT INTO firmwares(name, version, digest, verify_state, size_kb, ready_at) VALUES (?,?,?,?,?,?)",

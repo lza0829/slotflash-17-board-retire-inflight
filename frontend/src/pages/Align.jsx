@@ -31,6 +31,7 @@ export default function Align() {
   const slots = data.闪槽投影 || [];
   const boots = data.启动链投影 || [];
   const orders = data.写闪近单 || [];
+  const gaps = data.撤册缺口桶 || [];
   const policy = data.回退拨 || {};
 
   return (
@@ -102,12 +103,13 @@ export default function Align() {
               <th>板卡</th>
               <th>目标槽</th>
               <th>状态</th>
+              <th>收口方式</th>
             </tr>
           </thead>
           <tbody>
             {orders.length === 0 ? (
               <tr>
-                <td colSpan={4} className="muted">
+                <td colSpan={5} className="muted">
                   暂无近单
                 </td>
               </tr>
@@ -117,7 +119,41 @@ export default function Align() {
                   <td>{r.id}</td>
                   <td>#{r.board_id}</td>
                   <td>{r.target_slot}</td>
-                  <td>{r.status}</td>
+                  <td className={r.status === "强制收口" ? "coral" : ""}>{r.status}</td>
+                  <td>{r.close_kind || "—"}</td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </section>
+
+      <section className="panel">
+        <h2>撤册缺口桶</h2>
+        <p className="muted">与板卡列表、写闪流水对照：缺口桶声明的强制单须与流水里「强制收口」的单一一对应，不得双账。</p>
+        <table className="table">
+          <thead>
+            <tr>
+              <th>板卡</th>
+              <th>名称</th>
+              <th>强制单</th>
+              <th>时</th>
+            </tr>
+          </thead>
+          <tbody>
+            {gaps.length === 0 ? (
+              <tr>
+                <td colSpan={4} className="muted">
+                  暂无撤册
+                </td>
+              </tr>
+            ) : (
+              gaps.map((g) => (
+                <tr key={g.board_id}>
+                  <td>#{g.board_id}</td>
+                  <td>{g.board_name}</td>
+                  <td className="mono">{g.forced_order_ids}</td>
+                  <td>{g.at}</td>
                 </tr>
               ))
             )}

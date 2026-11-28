@@ -68,6 +68,7 @@ export default function Orders() {
               <th>目标槽</th>
               <th>固件</th>
               <th>状态</th>
+              <th>收口方式</th>
               <th></th>
             </tr>
           </thead>
@@ -78,7 +79,10 @@ export default function Orders() {
                 <td>{r.board_name}</td>
                 <td>{r.target_slot}</td>
                 <td>{r.firmware_version}</td>
-                <td>{r.status}</td>
+                <td className={r.status === "强制收口" ? "coral" : r.status === "写闪中" ? "" : "cyan"}>
+                  {r.status}
+                </td>
+                <td>{r.close_kind || "—"}</td>
                 <td>
                   {r.status === "写闪中" && (
                     <button className="btn" onClick={() => api.closeOrder(r.id).then(load)}>
